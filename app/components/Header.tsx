@@ -1,3 +1,4 @@
+// app/components/Header.tsx
 // app/components/Header/page.tsx
 
 
@@ -7,23 +8,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-
-const navLinks = [
-  "Home",
-  "Manokaaya",
-  "Approach",
-  "Kumbhak",
-  "About Swamiji",
-  "Resources",
-  "Experiences",
-  "Connect",
-];
+import { bookingHref, siteLinks } from "./navigation";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="w-full bg-background text-text">
+    <header className="w-full bg-background/10 text-text">
 
       {/* Navigation */}
       <nav className="relative z-50 mx-auto flex min-h-[76px] max-w-[1600px] items-center justify-between px-5 md:px-10 lg:px-16">
@@ -41,18 +32,13 @@ export default function Header() {
 
         {/* Desktop navigation */}
         <div className="hidden items-center gap-5 xl:flex">
-          {navLinks.map((link) => (
+          {siteLinks.map((link) => (
             <Link
-              key={link}
-              href={
-                link === "Home"
-                  ? "/"
-                  : `/${link.toLowerCase().replaceAll(" ", "-")}`
-              }
-              className={`relative whitespace-nowrap text-[12px] transition-colors hover:text-link-hover
-                ${link === "Home" ? "font-semibold after:absolute after:-bottom-2 after:left-0 after:h-[2px] after:w-full after:bg-primary-dark" : ""}`}
+              key={link.href}
+              href={link.href}
+              className="whitespace-nowrap text-sm transition-colors hover:text-link-hover"
             >
-              {link}
+              {link.name}
             </Link>
           ))}
         </div>
@@ -60,7 +46,7 @@ export default function Header() {
         {/* Actions */}
         <div className="hidden items-center gap-6 xl:flex">
           <Link
-            href="/book-session"
+            href={bookingHref}
             className="rounded-md bg-button-primary px-6 py-3 text-xs font-medium text-text-inverse transition hover:bg-button-hover"
           >
             Book a Session
@@ -108,19 +94,19 @@ export default function Header() {
       {menuOpen && (
         <div className="absolute left-0 z-50 w-full border-t border-border bg-background px-6 py-5 shadow-lg xl:hidden">
           <div className="flex flex-col gap-4">
-            {navLinks.map((link) => (
+            {siteLinks.map((link) => (
               <Link
-                key={link}
-                href={link === "Home" ? "/" : `/${link.toLowerCase().replaceAll(" ", "-")}`}
+                key={link.href}
+                href={link.href}
                 onClick={() => setMenuOpen(false)}
                 className="text-sm hover:text-link-hover"
               >
-                {link}
+                {link.name}
               </Link>
             ))}
 
             <Link
-              href="/book-session"
+              href={bookingHref}
               className="mt-2 rounded-md bg-button-primary px-5 py-3 text-center text-sm text-text-inverse"
             >
               Book a Session

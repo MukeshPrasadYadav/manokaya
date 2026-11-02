@@ -1,12 +1,18 @@
 // app/page.tsx
 
 
-import Header from "./components/Header/page";
+
+import Footer from "./components/UpperFooter";
+import Header from "./components/Header";
 
 export default function Home() {
   return (
-    <div>
-      <Header />
+    <div className = "min-h-screen bg-background text-text">
+
+      
+      
+
+     
       
     </div>
   );
