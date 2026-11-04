@@ -1,3 +1,4 @@
+// app/components/home_page/TheApproachComponent.tsx
 
 import {
   LuBookOpen,
