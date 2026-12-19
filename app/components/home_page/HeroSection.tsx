@@ -116,7 +116,7 @@ export default function HeroSection() {
             sm:mt-7 sm:gap-4
           ">
             <Link
-              href="/manokaaya"
+              href="/manokaya"
               className="
                 inline-flex items-center justify-center gap-3
                 rounded-md bg-[#174d40]
@@ -129,7 +129,7 @@ export default function HeroSection() {
             </Link>
 
             <Link
-              href="/connect"
+              href="/contact"
               className="
                 inline-flex items-center justify-center gap-3
                 rounded-md border border-[#315a4e]

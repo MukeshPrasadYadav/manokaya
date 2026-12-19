@@ -1,3 +1,4 @@
+// app/components/LowerFooter.tsx
 
 import Link from "next/link";
 

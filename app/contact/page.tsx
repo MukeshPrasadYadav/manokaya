@@ -1,11 +1,18 @@
+// app/contact/page.tsx
 // app/Contact/page.tsx
+
+import ContactUsForm from "../components/contact_us/ContactFormSection";
+import ContactHero from "../components/contact_us/ContactUsHeroSection";
+import FAQSection from "../components/contact_us/FAQSection";
 
 
 export default function ContactPage () {
     
     return (
-        <div className = "flex  min-h-screen bg-background text-text">
-            Contact page 
-        </div>
+        <main className="min-h-screen bg-[#fcfbf7]">
+            <ContactHero />
+            <FAQSection />
+            <ContactUsForm />        
+        </main>
     )
 }

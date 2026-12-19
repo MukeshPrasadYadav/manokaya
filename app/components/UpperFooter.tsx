@@ -71,19 +71,19 @@ export default function UpperFooter() {
 
                         <div className="flex items-center gap-3">
 
-                            <SocialIcons href="#" label="YouTube">
+                            <SocialIcons href="https://www.youtube.com/@manokaayatherapies" label="YouTube">
                                 <FaYoutube size={19} />
                             </SocialIcons>
 
-                            <SocialIcons href="#" label="Instagram">
+                            <SocialIcons href="https://www.instagram.com/manokaayatherapies?igsh=OXU5NWhtNDhtMXdq" label="Instagram">
                                 <FaInstagram size={19} />
                             </SocialIcons>
 
-                            <SocialIcons href="#" label="Facebook">
+                            <SocialIcons href="https://www.facebook.com/manokaayatherapies/?rdid=kLhoBOoWIHWZyyp7" label="Facebook">
                                 <FaFacebook size={19} />
                             </SocialIcons>
 
-                            <SocialIcons href="#" label="WhatsApp">
+                            <SocialIcons href="https://www.whatsapp.com/channel/0029VbAyR46FHWq7rDjz1P3z" label="WhatsApp">
                                 <FaWhatsapp size={19} />
                             </SocialIcons>
 

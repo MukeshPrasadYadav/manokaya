@@ -4,21 +4,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { LuArrowRight, LuPlay } from "react-icons/lu";
 
+
+
 const experiences = [
   {
     name: "Eshita Ladkat",
     quote: "I feel more balanced and less anxious.",
-    image: "/images/experience-1.jpg",
+    video: "/videos/chicago_manokaaya.mp4",
   },
   {
     name: "Rishabh Batra",
     quote: "My sleep has improved and I have more energy.",
-    image: "/images/experience-2.jpg",
+    video: "/videos/chicago_manokaaya.mp4",
   },
   {
     name: "A Participant",
     quote: "A simple practice with profound results.",
-    image: "/images/experience-3.jpg",
+    video: "/videos/chicago_manokaaya.mp4",
   },
 ];
 
@@ -33,7 +35,7 @@ export default function SwamiAndExperiences() {
           {/* Portrait */}
           <div className="relative h-[180px] w-full shrink-0 overflow-hidden rounded-lg sm:h-[180px] sm:w-[38%]">
             <Image
-              src="/images/swami-raj-vibhu.jpg"
+              src="/Swami_ji/about_swami.jpg"
               alt="Swami Srii Raj Vibhu"
               fill
               className="object-cover object-top"
@@ -56,7 +58,7 @@ export default function SwamiAndExperiences() {
             </p>
 
             <Link
-              href="/about-swamiji"
+              href="/about_Swami_ji"
               className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#174d3c] transition-all hover:gap-3"
             >
               Read His Full Story
@@ -82,12 +84,15 @@ export default function SwamiAndExperiences() {
                   aria-label={`Watch ${experience.name}'s experience`}
                   className="group relative block h-[90px] overflow-hidden rounded-lg"
                 >
-                  <Image
-                    src={experience.image}
-                    alt={`${experience.name} experience`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 200px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  <video
+                    src={experience.video} // or experience.image if you're reusing the field
+                    poster={experience.video} // optional: keeps a preview frame before playback
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    aria-label={`${experience.name} experience`}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 
                   {/* Overlay */}
