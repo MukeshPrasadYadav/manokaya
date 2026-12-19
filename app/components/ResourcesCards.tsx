@@ -1,6 +1,15 @@
 // app/components/ResourcesCards.tsx
 import React from 'react';
 
+interface ResourcesCardsProps {
+  icon?: React.ReactNode;
+  title: string;
+  description: React.ReactNode;
+  link: string;
+  label?: string;
+  linkText?: string;
+}
+
 export const ResourcesCards = ({
   icon,
   title,
@@ -8,7 +17,7 @@ export const ResourcesCards = ({
   link,
   label = 'MANOKAAYA RESOURCE',
   linkText = 'OPEN LINK',
-}) => {
+}: ResourcesCardsProps) => {
   return (
     <a
       href={link}
