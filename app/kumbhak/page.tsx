@@ -1,10 +1,17 @@
+// app/kumbhak/page.tsx
 // app/Kumbhak/page.tsx
+
+import KumbhakFAQSection from "../components/kumbhak/KumbhakFAQ";
+import KumbhakHero from "../components/kumbhak/KumbhakHeroSection";
+import WhatisKumbhak from "../components/kumbhak/WhatisKumbhak";
 
 export default function KumbhakPage () {
     
     return (
-        <div className = "flex  min-h-screen bg-background text-text">
-            Kumbhak page 
-        </div>
+       <main className="min-h-screen bg-[#fcfbf7]">
+        <KumbhakHero />
+        <WhatisKumbhak />
+        <KumbhakFAQSection />
+       </main>
     )
 }

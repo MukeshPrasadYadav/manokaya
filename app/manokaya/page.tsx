@@ -51,7 +51,7 @@ export default function Manokaya() {
       <VisionMissionBrief />
 
 {/* lower section with button */}
-      <div className = "w-full bg-primary-dark px-4 py-2 flex justify-around ">
+      <div className = "w-full items-center bg-primary-dark px-4 py-5 flex justify-around ">
             <div className ="flex flex-col text-white">
                 <h2>
                     &quot;Disclipline today <br/> A calmer tommorow&quot;
@@ -62,7 +62,7 @@ export default function Manokaya() {
 
             </div>
 
-            <button className = "bg-white text-green-950 px-4  cursor-pointer rounded-md hover:bg-primary-hover transition-all duration-300">
+            <button className = "bg-white text-green-950 px-4 py-2 cursor-pointer rounded-md hover:bg-primary-hover transition-all duration-300">
                 Book a session
             </button>
             

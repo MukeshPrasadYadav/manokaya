@@ -52,19 +52,7 @@ export default function Header() {
             Book a Session
           </Link>
 
-          <button aria-label="Search" className="text-xl text-text cursor-pointer transition hover:text-link-hover      ">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m16 16 5 5" />
-            </svg>
-          </button>
+          
         </div>
 
         {/* Mobile menu button */}
