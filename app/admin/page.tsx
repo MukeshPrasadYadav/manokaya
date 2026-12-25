@@ -1,3 +1,4 @@
+// app/admin/page.tsx
 
 import { Suspense } from "react";
 import { cookies } from "next/headers";
