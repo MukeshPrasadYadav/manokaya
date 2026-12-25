@@ -1,9 +1,11 @@
-// app/admin/enquiries/[id]/page.tsx
-// app/admin/login/enquiries/[id]/page.tsx
 
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, {
+  Suspense,
+  useEffect,
+  useState,
+} from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useUser } from "@/Context/UserContext";
@@ -18,7 +20,29 @@ interface EnquiryDetails {
   date: string;
 }
 
+// Main page wrapper
 export default function EnquiryDetailsPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#F7F4ED]">
+          <div className="flex flex-col items-center gap-3">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E0D5] border-t-[#496B5B]" />
+
+            <p className="text-sm text-[#777D76]">
+              Loading enquiry details...
+            </p>
+          </div>
+        </main>
+      }
+    >
+      <EnquiryDetailsContent />
+    </Suspense>
+  );
+}
+
+// Component that accesses runtime URL parameters
+function EnquiryDetailsContent() {
   const params = useParams<{ id: string }>();
   const id = params.id;
 
@@ -29,7 +53,16 @@ export default function EnquiryDetailsPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!id || authLoading || user?.role !== "ADMIN") {
+    if (authLoading) return;
+
+    if (user?.role !== "ADMIN") {
+      setIsLoading(false);
+      return;
+    }
+
+    if (!id) {
+      setIsLoading(false);
+      setError("Invalid enquiry ID.");
       return;
     }
 
@@ -43,6 +76,7 @@ export default function EnquiryDetailsPage() {
         const response = await fetch(
           `/api/Enquires/${encodeURIComponent(id)}`,
           {
+            method: "GET",
             credentials: "include",
             cache: "no-store",
             signal: controller.signal,
@@ -57,8 +91,7 @@ export default function EnquiryDetailsPage() {
           );
         }
 
-        setEnquiry(result);
-
+        setEnquiry(result as EnquiryDetails);
       } catch (err) {
         if (err instanceof Error && err.name === "AbortError") {
           return;
@@ -79,20 +112,17 @@ export default function EnquiryDetailsPage() {
     void fetchDetails();
 
     return () => controller.abort();
-
   }, [id, authLoading, user?.role]);
 
   if (authLoading || isLoading) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#F7F4ED]">
         <div className="flex flex-col items-center gap-3">
-
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E0D5] border-t-[#496B5B]" />
 
           <p className="text-sm text-[#777D76]">
             Loading enquiry details...
           </p>
-
         </div>
       </main>
     );
@@ -110,7 +140,6 @@ export default function EnquiryDetailsPage() {
 
   return (
     <main className="min-h-screen bg-[#F7F4ED] px-4 py-8 sm:px-8 lg:px-12">
-
       <div className="mx-auto max-w-4xl space-y-7">
 
         {/* Back Navigation */}
@@ -153,9 +182,7 @@ export default function EnquiryDetailsPage() {
         {/* Error */}
         {error && (
           <div className="rounded-xl border border-red-200 bg-white p-6">
-            <p className="text-sm text-red-600">
-              {error}
-            </p>
+            <p className="text-sm text-red-600">{error}</p>
 
             <Link
               href="/admin"
@@ -172,7 +199,6 @@ export default function EnquiryDetailsPage() {
 
             {/* Card Header */}
             <div className="flex flex-col justify-between gap-4 border-b border-[#EAE6DD] bg-[#FDFCFA] p-6 sm:flex-row sm:items-center">
-
               <div>
                 <p className="text-xs uppercase tracking-wider text-[#888D85]">
                   Enquiry submitted by
@@ -186,68 +212,43 @@ export default function EnquiryDetailsPage() {
               <span className="inline-flex w-fit items-center rounded-full border border-[#E5E8DF] bg-[#F2F5F0] px-4 py-2 text-xs font-medium text-[#496B5B]">
                 {enquiry.course || "General Enquiry"}
               </span>
-
             </div>
 
             <div className="space-y-7 p-6 sm:p-8">
 
-              {/* Basic Information */}
+              {/* Contact Information */}
               <section>
-
                 <h3 className="mb-5 font-serif text-lg text-[#354F43]">
                   Contact Information
                 </h3>
 
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-
-                  <DetailField
-                    label="Full Name"
-                    value={enquiry.name}
-                  />
-
-                  <DetailField
-                    label="Email Address"
-                    value={enquiry.email}
-                  />
-
-                  <DetailField
-                    label="Phone Number"
-                    value={enquiry.phone}
-                  />
-
-                  <DetailField
-                    label="Therapy / Course"
-                    value={enquiry.course}
-                  />
-
+                  <DetailField label="Full Name" value={enquiry.name} />
+                  <DetailField label="Email Address" value={enquiry.email} />
+                  <DetailField label="Phone Number" value={enquiry.phone} />
+                  <DetailField label="Therapy / Course" value={enquiry.course} />
                 </div>
-
               </section>
 
               <div className="border-t border-[#EAE6DD]" />
 
               {/* Enquiry Message */}
               <section>
-
                 <h3 className="mb-4 font-serif text-lg text-[#354F43]">
                   Enquiry Message
                 </h3>
 
                 <div className="rounded-xl border border-[#E5E0D5] bg-[#FDFCFA] p-5 sm:p-6">
-
                   <p className="whitespace-pre-wrap break-words text-sm leading-7 text-[#666F67]">
                     {enquiry.message || "No message provided."}
                   </p>
-
                 </div>
-
               </section>
 
               <div className="border-t border-[#EAE6DD]" />
 
-              {/* Metadata */}
+              {/* Submission Information */}
               <section className="space-y-5">
-
                 <h3 className="font-serif text-lg text-[#354F43]">
                   Submission Information
                 </h3>
@@ -264,31 +265,23 @@ export default function EnquiryDetailsPage() {
 
                 <DetailField
                   label="Submitted On"
-                  value={new Date(enquiry.date).toLocaleString(
-                    "en-IN",
-                    {
-                      day: "2-digit",
-                      month: "long",
-                      year: "numeric",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    }
-                  )}
+                  value={new Date(enquiry.date).toLocaleString("en-IN", {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
                 />
-
               </section>
-
             </div>
-
           </div>
         )}
 
         <p className="text-center text-xs text-[#999D95]">
           © Manokaaya · Admin Dashboard
         </p>
-
       </div>
-
     </main>
   );
 }
