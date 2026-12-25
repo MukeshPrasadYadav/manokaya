@@ -1,76 +1,55 @@
 // app/components/kumbhak/KumbhakHeroSection.tsx
 
-import Image from "next/image";
-import Link from "next/link";
+// app/components/kumbhak/KumbhakHeroSection.tsx
 
 export default function KumbhakHero() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#faf9f4]">
-
-      {/* Desktop Background Image */}
-      <div className="absolute inset-0 hidden lg:block">
-        <Image
-          src="/kumbhak/KumbhakHero.png"
-          alt="Peaceful meditation in the mountains"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-
-        {/* Image Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#faf9f4] via-[#faf9f4]/95 via-35% to-transparent" />
-      </div>
+    <section className="relative w-full overflow-hidden bg-background">
+      {/* Decorative Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(84,121,102,0.10),transparent_65%)]"
+      />
 
       {/* Hero Content */}
-      <div className="relative mx-auto flex max-w-[1600px] flex-col gap-7 px-5 py-8 sm:px-8 sm:py-12 lg:grid lg:min-h-[470px] lg:grid-cols-2 lg:items-center lg:gap-8 lg:px-16 lg:py-20">
+      <div className="relative mx-auto flex min-h-[480px] max-w-[1200px] flex-col items-center justify-center px-6 py-20 text-center sm:px-10 sm:py-24 lg:min-h-[540px] lg:py-28">
 
-        {/* Mobile / Tablet Image - First */}
-        <div className="relative order-1 h-[220px] w-full overflow-hidden rounded-xl sm:h-[320px] md:h-[380px] lg:hidden">
-          <Image
-            src="/kumbhak/KumbhakHero.png"
-            alt="Woman meditating in a peaceful mountain landscape"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+        {/* Eyebrow */}
+        <div className="mb-6 flex items-center gap-3">
+          <span className="h-px w-8 bg-primary" />
+          <span className="text-label font-semibold uppercase tracking-[0.24em] text-primary">
+            The Science of Breath
+          </span>
+          <span className="h-px w-8 bg-primary" />
         </div>
 
-        {/* Text Content */}
-        <div className="order-2 max-w-xl lg:order-none">
-
-          <span className="mb-3 block text-[11px] font-semibold uppercase tracking-[0.3em] text-[#547966] sm:text-xs">
+        {/* Heading */}
+        <h1 className="max-w-4xl font-serif text-[clamp(2.75rem,7vw,4.75rem)] font-semibold leading-[1.08] tracking-tight text-text">
+          Understanding
+          <span className="mt-2 block text-primary">
             Kumbhak
           </span>
+        </h1>
 
-          <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#104a38] sm:text-5xl md:text-6xl xl:text-7xl">
-            Understanding
-            <br />
-            Kumbhak
-          </h1>
-
-          <p className="mt-4 max-w-lg text-sm leading-7 text-[#34483f] sm:mt-5 sm:text-base sm:leading-8">
-            Kumbhak is a guided breathwork practice that uses
-            specific patterns of breath retention to create a
-            natural internal pause. It supports mental clarity,
-            emotional balance and overall well-being.
-          </p>
-
-          
-
+        {/* Decorative Divider */}
+        <div className="my-7 flex items-center gap-3">
+          <span className="h-px w-10 bg-accent/70" />
+          <span className="h-2 w-2 rotate-45 bg-accent" />
+          <span className="h-px w-10 bg-accent/70" />
         </div>
 
-        {/* Desktop Quote */}
-        <div className="hidden items-center justify-end lg:flex">
-          <p className="font-serif text-3xl italic leading-[1.4] text-white drop-shadow-lg xl:text-4xl">
-            Pause.
-            <br />
-            Breathe.
-            <br />
-            Rebalance.
-          </p>
-        </div>
+        {/* Description */}
+        <p className="max-w-2xl text-sm leading-7 text-text-secondary sm:text-base sm:leading-8">
+          Kumbhak is a guided breathwork practice that uses
+          specific patterns of breath retention to create a
+          natural internal pause. It supports mental clarity,
+          emotional balance and overall well-being.
+        </p>
+
+        {/* Closing Thought */}
+        <p className="mt-7 font-serif text-lg italic text-primary sm:mt-9 sm:text-xl">
+          Pause. Breathe. Rebalance.
+        </p>
 
       </div>
     </section>

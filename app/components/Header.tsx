@@ -46,7 +46,7 @@ export default function Header() {
         {/* Actions */}
         <div className="hidden items-center gap-6 xl:flex">
           <Link
-            href={bookingHref}
+            href="/contact"
             className="rounded-md bg-button-primary px-6 py-3 text-xs font-medium text-text-inverse transition hover:bg-button-hover"
           >
             Book a Session

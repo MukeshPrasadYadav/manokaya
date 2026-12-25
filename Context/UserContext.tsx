@@ -16,9 +16,6 @@ export interface User {
   name: string;
   number: string;
   role: Role;
-  courses : string[];
-  transactions : string[]
-
 }
 
 interface UserContextType {
@@ -26,7 +23,7 @@ interface UserContextType {
   loading: boolean;
   setUser: (user: User) => void;
   clearUser: () => void;
-  refreshUser: () => Promise<void>;
+  refreshUser: () => Promise<User | null>;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -39,22 +36,30 @@ export function UserProvider({ children }: { children: ReactNode }) {
     const response = await fetch("/api/users", {
       method: "GET",
       credentials: "include",
+      cache: "no-store",
     });
 
-    if (!response.ok) {
+    if (response.status === 401) {
       return null;
     }
 
-    return response.json();
+    if (!response.ok) {
+      throw new Error("Unable to verify the current session.");
+    }
+
+    return (await response.json()) as User;
   };
 
-  const refreshUser = async () => {
+  const refreshUser = async (): Promise<User | null> => {
     try {
       setLoading(true);
-      setUser(await fetchUser());
+      const currentUser = await fetchUser();
+      setUser(currentUser);
+      return currentUser;
     } catch (error) {
       console.error("Failed to get user:", error);
       setUser(null);
+      throw error;
     } finally {
       setLoading(false);
     }

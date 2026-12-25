@@ -1,5 +1,7 @@
 // app/components/home_page/BeginYourJourneyToday.tsx
 
+import Link from "next/link";
+
 
 export default function BeginYourJourneyToday() {
 
@@ -15,9 +17,14 @@ export default function BeginYourJourneyToday() {
 
             </div>
 
-            <button className = "bg-white text-green-950 px-4 py-2 cursor-pointer rounded-md hover:bg-primary-hover transition-all duration-300">
-                Book a session
-            </button>
+            <Link
+            href="/contact"
+            className = "bg-white text-green-950 px-4 py-2 cursor-pointer rounded-md hover:bg-primary-hover transition-all duration-300"
+          >
+            Book a Session
+          </Link>
+
+        
             
         </div>
     )

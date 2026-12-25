@@ -6,6 +6,8 @@ export interface IEnquiry extends Document {
   email: string;
   phone: string;
   course: "manokaaya" | "kumbhak";
+  city?: string;
+  message?: string;
 }
 
 const EnquirySchema = new Schema<IEnquiry>(
@@ -18,6 +20,9 @@ const EnquirySchema = new Schema<IEnquiry>(
       required: true,
       enum: ["manokaaya", "kumbhak"],
     },
+
+    city: { type: String, trim: true, maxlength: 120, default: "" },
+    message: { type: String, trim: true, maxlength: 2000, default: "" },
   },
   { timestamps: true }
 );

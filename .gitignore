@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+public/videos/Reel_04.mp4
+public/videos/Reel_05.mp4

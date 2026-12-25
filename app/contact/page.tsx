@@ -3,16 +3,18 @@
 
 import ContactUsForm from "../components/contact_us/ContactFormSection";
 import ContactHero from "../components/contact_us/ContactUsHeroSection";
-import FAQSection from "../components/contact_us/FAQSection";
+import HowCanWeHelpSection from "../components/contact_us/HowCanWeHelpSection";
+import OtherWaysToReachUs from "../components/contact_us/OtherWaysToReachUs";
 
 
 export default function ContactPage () {
     
     return (
-        <main className="min-h-screen bg-[#fcfbf7]">
+        <main className="min-h-screen bg-background">
             <ContactHero />
-            <FAQSection />
-            <ContactUsForm />        
+            <HowCanWeHelpSection />
+            <ContactUsForm />
+            <OtherWaysToReachUs />
         </main>
     )
 }

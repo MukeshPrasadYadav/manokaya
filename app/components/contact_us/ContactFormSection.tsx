@@ -1,6 +1,5 @@
 // app/components/contact_us/ContactFormSection.tsx
 
-
 "use client";
 
 import { useState } from "react";
@@ -13,35 +12,41 @@ const enquirySchema = z.object({
     .trim()
     .min(2, "Name must contain at least 2 characters"),
 
-  email: z
-    .string()
-    .trim()
-    .email("Please enter a valid email address"),
-
   phone: z
     .string()
     .trim()
     .regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"),
 
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid email address"),
+
+  city: z.string().trim().optional().or(z.literal("")),
+
   course: z
     .string()
     .min(1, "Please select a course")
     .refine(
-      (value) => ["manokaaya", "kumbhak"].includes(value),
+      (value) => ["Others", "kumbhak"].includes(value),
       "Please select a valid course"
     ),
+
+  message: z.string().trim().optional().or(z.literal("")),
 });
 
 type EnquiryValues = z.infer<typeof enquirySchema>;
 
 const initialValues: EnquiryValues = {
   name: "",
-  email: "",
   phone: "",
+  email: "",
+  city: "",
   course: "",
+  message: "",
 };
 
-export default function ContactUsForm(){
+export default function ContactUsForm() {
   const [submitted, setSubmitted] = useState(false);
 
   const formik = useFormik<EnquiryValues>({
@@ -81,7 +86,11 @@ export default function ContactUsForm(){
         resetForm();
       } catch (error) {
         console.error(error);
-        alert(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+        alert(
+          error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again."
+        );
       }
     },
   });
@@ -89,37 +98,55 @@ export default function ContactUsForm(){
   const inputClass =
     "w-full rounded-md border border-border bg-surface px-4 py-3 text-text outline-none transition-all placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/10";
 
-  const labelClass =
-    "mb-2 block text-sm font-medium text-text";
+  const labelClass = "mb-2 block text-sm font-medium text-text";
 
   return (
-    <section id="contact-details" className="w-full bg-background px-4 py-12 sm:px-6 md:py-16 scroll-mt-24">
-      <div className="mx-auto w-full max-w-xl">
-
-        <div className="mb-8 text-center">
-          <span className="mb-3 inline-block text-label font-semibold uppercase tracking-[0.2em] text-primary">
-            Get Started
+    <section
+      id="contact-details"
+      className="w-full scroll-mt-24 bg-background px-4 py-16 sm:px-6 md:py-20"
+    >
+      <div className="mx-auto grid w-full max-w-6xl items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="pt-2 lg:sticky lg:top-28">
+          <span className="text-label font-semibold uppercase tracking-[0.2em] text-primary">
+            Send Us an Enquiry
           </span>
 
-          <h2 className="text-2xl font-semibold text-text sm:text-3xl">
-            Begin Your Journey
+          <h2 className="mt-4 font-serif text-section font-medium tracking-tight text-text">
+            We&apos;re here to listen.
           </h2>
 
-          <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
-            Share your details and our team will get in touch with you.
+          <p className="mt-5 text-body text-text-secondary">
+            Tell us a little about what you&apos;re looking for. Our team will
+            get in touch to understand your enquiry and answer your initial
+            questions.
           </p>
+
+          <div className="mt-8 rounded-xl border border-border-light bg-background-soft p-5 sm:p-6">
+            <p className="font-serif text-lg italic leading-relaxed text-primary-dark">
+              A thoughtful first step can begin with a simple conversation.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+              Share only what you feel comfortable sharing. Our team will guide
+              you through what comes next.
+            </p>
+          </div>
         </div>
 
-        <div className="rounded-xl border border-border-light bg-surface p-5 shadow-md sm:p-8">
+        <div className="rounded-2xl border border-border-light bg-surface p-5 shadow-lg sm:p-8 lg:p-10">
+          <h3 className="mb-6 font-serif text-2xl font-medium text-text">
+            Enquiry Form
+          </h3>
 
           {submitted && (
-            <div className="mb-6 rounded-md bg-background-soft p-4 text-sm text-primary">
+            <div
+              role="status"
+              className="mb-6 rounded-lg border border-primary/15 bg-background-soft p-4 text-sm text-primary"
+            >
               Your enquiry has been submitted successfully!
             </div>
           )}
 
           <form onSubmit={formik.handleSubmit} className="space-y-5">
-
             {/* Name */}
             <div>
               <label htmlFor="name" className={labelClass}>
@@ -144,34 +171,10 @@ export default function ContactUsForm(){
               )}
             </div>
 
-            {/* Email */}
-            <div>
-              <label htmlFor="email" className={labelClass}>
-                Email Address
-              </label>
-
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                className={inputClass}
-                value={formik.values.email}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-
-              {formik.touched.email && formik.errors.email && (
-                <p className="mt-1 text-xs text-red-600">
-                  {formik.errors.email}
-                </p>
-              )}
-            </div>
-
             {/* Phone */}
             <div>
               <label htmlFor="phone" className={labelClass}>
-                Phone Number <span className="text-accent">*</span>
+                Contact Number <span className="text-accent">*</span>
               </label>
 
               <div className="flex">
@@ -200,10 +203,59 @@ export default function ContactUsForm(){
               )}
             </div>
 
+            {/* Email */}
+            <div>
+              <label htmlFor="email" className={labelClass}>
+                Email Address <span className="text-accent">*</span>
+              </label>
+
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                className={inputClass}
+                value={formik.values.email}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+
+              {formik.touched.email && formik.errors.email && (
+                <p className="mt-1 text-xs text-red-600">
+                  {formik.errors.email}
+                </p>
+              )}
+            </div>
+
+            {/* City / Location */}
+            <div>
+              <label htmlFor="city" className={labelClass}>
+                City / Location
+              </label>
+
+              <input
+                id="city"
+                name="city"
+                type="text"
+                placeholder="Enter your city or location"
+                className={inputClass}
+                value={formik.values.city}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+
+              {formik.touched.city && formik.errors.city && (
+                <p className="mt-1 text-xs text-red-600">
+                  {formik.errors.city}
+                </p>
+              )}
+            </div>
+
             {/* Course */}
             <div>
               <label htmlFor="course" className={labelClass}>
-                Select Course <span className="text-accent">*</span>
+                What would you like to enquire about?{" "}
+                <span className="text-accent">*</span>
               </label>
 
               <select
@@ -214,9 +266,10 @@ export default function ContactUsForm(){
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
               >
-                <option value="">Choose a course</option>
-                <option value="manokaaya">Manokaaya</option>
+                <option value="">Choose a course </option>
                 <option value="kumbhak">Kumbhak</option>
+                <option value="Others">Other</option>
+                
               </select>
 
               {formik.touched.course && formik.errors.course && (
@@ -226,20 +279,54 @@ export default function ContactUsForm(){
               )}
             </div>
 
+            {/* Message */}
+            <div>
+              <label htmlFor="message" className={labelClass}>
+                Your Message
+              </label>
+
+              <textarea
+                id="message"
+                name="message"
+                rows={4}
+                placeholder="Type your message here..."
+                className={inputClass}
+                value={formik.values.message}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+
+              {formik.touched.message && formik.errors.message && (
+                <p className="mt-1 text-xs text-red-600">
+                  {formik.errors.message}
+                </p>
+              )}
+            </div>
+
             {/* Submit */}
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="btn-primary w-full cursor-pointer px-6 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-primary w-full cursor-pointer px-6 py-4 text-sm font-semibold uppercase tracking-wider shadow-sm disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {formik.isSubmitting ? "Submitting..." : "Submit Enquiry"}
+              {formik.isSubmitting ? "Submitting..." : "[SUBMIT ENQUIRY]"}
             </button>
 
-            <p className="text-center text-xs text-text-muted">
-              Your information will only be used to contact you regarding your enquiry.
+            <p className="text-center text-xs italic text-text-muted">
+              Your contact details will be kept confidential and used to respond
+              to your enquiry.
             </p>
-
           </form>
+
+          <div className="mt-8 border-t border-border-light pt-6">
+            <h3 className="text-base font-semibold text-text">
+              What Happens Next?
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              Our team will contact you to understand your enquiry and explain
+              the Kumbhak Therapy approach and programme.
+            </p>
+          </div>
         </div>
       </div>
     </section>

@@ -9,14 +9,13 @@ import IconsSection from "./components/home_page/IconsSection";
 import TheApproachComponent from "./components/home_page/TheApproachComponent";
 import SwamiAndExperiences from "./components/home_page/SwamiAndExperiences";
 import BeginYourJourneyToday from "./components/home_page/BeginYourJourneyToday";
+import MentalWellbeingAndApproach from "./components/kumbhak/MentalWellbeingAndApproach";
 
 export default function Home() {
   return (
     <div className = "min-h-screen bg-background text-text">
     <HeroSection />
-    <IconsSection />
-    <TheApproachComponent />
-    <SwamiAndExperiences />
+    <MentalWellbeingAndApproach />
     <BeginYourJourneyToday />
     </div>
   );

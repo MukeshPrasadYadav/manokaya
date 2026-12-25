@@ -8,6 +8,7 @@ import { SlBookOpen } from "react-icons/sl";
 import { PiFlowerLotusBold, PiLeafBold } from "react-icons/pi";
 import { GiInfinity } from "react-icons/gi";
 import VisionMissionBrief from "../components/Manokaya_page/VisionMissionBrief";
+import Link from "next/link";
 
 export default function Manokaya() {
   return (
@@ -62,9 +63,12 @@ export default function Manokaya() {
 
             </div>
 
-            <button className = "bg-white text-green-950 px-4 py-2 cursor-pointer rounded-md hover:bg-primary-hover transition-all duration-300">
-                Book a session
-            </button>
+            <Link
+            href="/contact"
+            className="rounded-md bg-button-primary px-6 py-3 text-xs font-medium text-text-inverse transition hover:bg-button-hover"
+          >
+            Book a Session
+          </Link>
             
         </div>
 
