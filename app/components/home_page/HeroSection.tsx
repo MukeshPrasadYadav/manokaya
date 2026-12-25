@@ -106,7 +106,7 @@ export default function HeroSection() {
         <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-auto lg:min-h-[680px] lg:w-[46%]">
 
           <Image
-            src="/Swami_ji/HomeSwamiPhoto.jpg"
+            src="https://res.cloudinary.com/qh1av2xu/image/upload/v1798198489/HomeSwamiPhoto.webp"
             alt="Swamy Srii RajVibhu"
             fill
             priority

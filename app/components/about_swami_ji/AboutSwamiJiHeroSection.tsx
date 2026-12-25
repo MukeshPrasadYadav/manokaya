@@ -11,7 +11,7 @@ interface SwamyHeroSectionProps {
 }
 
 export default function SwamyHeroSection({
-  imageSrc = "/Swami_ji/Swami_ji_photo.jpg",
+  imageSrc = "https://res.cloudinary.com/qh1av2xu/image/upload/v1798198504/Swami_ji_photo.webp",
   imageAlt = "Swamy Srii RajVibhu",
 }: SwamyHeroSectionProps) {
   return (
