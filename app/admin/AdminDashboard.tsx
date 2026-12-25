@@ -1,3 +1,4 @@
+// app/admin/AdminDashboard.tsx
 
 "use client";
 
