@@ -1,13 +1,24 @@
 // next.config.ts
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
+
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        pathname: "/qh1av2xu/**",
+      },
+    ],
+  },
+
   turbopack: {
     rules: {
       "*.css": {

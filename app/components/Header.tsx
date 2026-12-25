@@ -21,14 +21,15 @@ export default function Header() {
 
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-3">
-          <Image
-          src = "/logo.png"
-          alt="Logo"
-          width={100}
-          height={100}
-          priority
-          />
-        </Link>
+  <Image
+    src="https://res.cloudinary.com/qh1av2xu/image/upload/v1798198513/logo.webp"
+    alt="Logo"
+    width={100}
+    height={100}
+    priority
+    className="h-auto w-[100px] object-contain"
+  />
+</Link>
 
         {/* Desktop navigation */}
         <div className="hidden items-center gap-5 xl:flex">
