@@ -3,14 +3,14 @@
 
 import KumbhakFAQSection from "../components/kumbhak/KumbhakFAQ";
 import KumbhakHero from "../components/kumbhak/KumbhakHeroSection";
-import WhatisKumbhak from "../components/kumbhak/WhatisKumbhak";
+import WhatIsKumbhakTherepy from "../components/kumbhak/WhatIsKumbhakTherepy";
 
 export default function KumbhakPage () {
     
     return (
-       <main className="min-h-screen bg-[#fcfbf7]">
+       <main className="min-h-screen bg-background">
         <KumbhakHero />
-        <WhatisKumbhak />
+        <WhatIsKumbhakTherepy />
         <KumbhakFAQSection />
        </main>
     )

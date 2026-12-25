@@ -1,6 +1,6 @@
 // app/experiences/page.tsx
+import { PotraitVideoTestimonialCard } from "../components/PotraitVideoTestimonial";
 import { TestimonialCard } from "../components/TestimonialCard";
-import { VideoTestimonialCard } from "../components/VideoTestimonialCard";
 
 export default function ExperiencesPage() {
   return (
@@ -13,13 +13,15 @@ export default function ExperiencesPage() {
           </h2>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <VideoTestimonialCard
-              name="Eshita Ladkat"
-              video="/videos/chicago_manokaaya.mp4"
+            
+            <PotraitVideoTestimonialCard
+              video="https://player.cloudinary.com/embed/?cloud_name=qh1av2xu&public_id=Reel_03"
             />
-            <VideoTestimonialCard
-              name="Rishabh Batra"
-              video="/videos/chicago_manokaaya.mp4"
+            <PotraitVideoTestimonialCard
+              video="https://player.cloudinary.com/embed/?cloud_name=qh1av2xu&public_id=Reel_04"
+            />
+            <PotraitVideoTestimonialCard
+              video="https://player.cloudinary.com/embed/?cloud_name=qh1av2xu&public_id=Reel_04_1_1"
             />
           </div>
         </div>
@@ -48,10 +50,10 @@ export default function ExperiencesPage() {
             />
 
             <TestimonialCard
-              name="Pulak Moy Roy"
+              name="MT Alpana"
               rating={4}
               className="h-full max-w-none"
-              description="I had an ILD problem for the past 16 years. I live on the 1st floor so earlier I cannot use to go upstairs even once or twice a day but afte doing kumbhak I can do it easily. I have benefited a lot from kumbhak and would like to recommend it to everyone who wants to live a life without diseases."
+              description="Its a MUST course for everyone! Extremely helpful in understanding one's thought process and how to break the non-productive patterns of thinking. This has brought down sluggishness and improved energy and engagement with activities. Brings refreshing changes in mindset and generating happiness in routine life and dealing with burn-out phases, anxiety and stress. The practices taught are extremely simple to follow and doesn't take much time. And, therefore very helpful for everyone who struggle with following consistency in daily practices. Within just a month of practicing, experienced significant results. The explanations by Swamiji brings out better understanding of nature of human mind and eliminate lot of myths and wrong approaches towards building health"
             />
 
             

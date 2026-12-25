@@ -1,90 +1,60 @@
-// app/resources/ResourcesHeroSection.tsx
-// app/components/resources_page/ResourcesHeroSection.tsx
 
-import Image from "next/image";
-import Link from "next/link";
+// app/components/resources_page/ResourcesHeroSection.tsx
 
 export default function ResourcesHeroSection() {
   return (
-    <section className="relative overflow-hidden bg-background">
-      {/* Background Image (Swamiji) */}
-      <div
-        className="
-          relative w-full
-          aspect-[4/3]
-          sm:aspect-[16/9]
-          md:absolute md:inset-y-0 md:right-0
-          md:aspect-auto md:w-[56%]
-          lg:w-[54%]
-        "
-      >
-        <Image
-          src="/swamiji.jpg" // Replace with your actual filename in /public
-          alt="Swamiji"
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 55vw"
-          className="object-cover object-top"
-        />
+    <section className="relative isolate w-full overflow-hidden bg-background">
 
-        {/* Smooth blending into background */}
-        <div
-          className="
-            absolute inset-0
-            bg-gradient-to-b
-            from-transparent via-transparent
-            to-background
-            md:bg-gradient-to-r
-            md:from-background
-            md:via-background/25
-            md:to-transparent
-          "
-        />
-      </div>
+      {/* Subtle Background Decoration */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,var(--color-background-soft)_0%,var(--color-background)_65%)]"
+      />
 
       {/* Hero Content */}
-      <div
-        className="
-          relative z-10 mx-auto w-full max-w-[1440px]
-          px-5 pb-12 pt-4
-          sm:px-8 sm:pb-16
-          md:flex md:min-h-[480px]
-          md:items-center md:px-10 md:py-14
-          lg:min-h-[540px] lg:px-16
-        "
-      >
-        <div className="w-full max-w-[540px] md:w-[50%]">
-          {/* Eyebrow */}
-          <p
-            className="
-              text-label mb-3 font-medium uppercase
-              tracking-[0.25em] text-primary
-              sm:tracking-[0.3em]
-            "
-          >
-            Manokaaya <span className="mx-1.5 text-accent">•</span> Resources
+      <div className="mx-auto flex min-h-[420px] w-full max-w-[1200px] flex-col items-center justify-center px-6 py-20 text-center sm:min-h-[460px] sm:px-10 sm:py-24 lg:min-h-[500px]">
+
+        {/* Eyebrow */}
+        <div className="mb-6 flex items-center gap-3">
+          <span className="h-px w-8 bg-accent" />
+
+          <p className="text-label font-semibold uppercase tracking-[0.28em] text-primary">
+            Manokaaya
+            <span className="mx-2 text-accent">•</span>
+            Resources
           </p>
 
-          {/* Heading */}
-          <h1
-            className="
-              font-serif font-medium
-              text-[clamp(2rem,4.5vw,3.5rem)]
-              leading-[1.08]
-              tracking-tight text-text
-            "
-          >
-            Follow, watch and stay connected.
-          </h1>
-
-          {/* Description */}
-          <p className="text-body mt-4 max-w-[460px] text-text-secondary">
-            This resource area brings together Manokaaya&apos;s official channels
-            and a clear route to common questions.
-          </p>
-
-          
+          <span className="h-px w-8 bg-accent" />
         </div>
+
+        {/* Heading */}
+        <h1 className="max-w-4xl font-serif text-[38px] font-medium leading-[1.12] tracking-tight text-text sm:text-5xl md:text-6xl lg:text-[68px]">
+          Follow, watch and
+          <span className="mt-2 block text-primary">
+            stay connected.
+          </span>
+        </h1>
+
+        {/* Decorative Divider */}
+        <div className="my-7 flex items-center gap-3">
+          <span className="h-px w-12 bg-accent/70" />
+          <span className="h-2 w-2 rotate-45 bg-accent" />
+          <span className="h-px w-12 bg-accent/70" />
+        </div>
+
+        {/* Description */}
+        <p className="max-w-2xl text-sm leading-8 text-text-secondary sm:text-base sm:leading-9">
+          This resource area brings together Manokaaya&apos;s official
+          channels and a clear route to common questions. Explore
+          our content, stay informed, and continue your journey
+          towards greater awareness and well-being.
+        </p>
+
+        {/* Closing Accent */}
+        <p className="mt-8 font-serif text-lg italic text-primary-dark sm:text-xl">
+          Explore. Learn. Stay connected.
+        </p>
+
       </div>
     </section>
   );

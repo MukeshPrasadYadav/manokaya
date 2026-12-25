@@ -12,10 +12,10 @@ export enum Role {
 export interface IUser extends Document {
   name: string;
   number: string;
+  email?: string;
   password: string;
   role: Role;
   courses : string[]
-  transactions : string[]
 }
 
 const UserSchema = new Schema<IUser>(
@@ -35,6 +35,14 @@ const UserSchema = new Schema<IUser>(
       trim: true,
     },
 
+    email: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      unique: true,
+      sparse: true,
+    },
+
     password: {
       type: String,
       required: true,
@@ -49,10 +57,7 @@ const UserSchema = new Schema<IUser>(
   type: [String],
   default: [],
   },
-  transactions :{
-    type : [String],
-    default : []
-  }
+  
   },
   {
     timestamps: true,
