@@ -1,5 +1,6 @@
 
 @import "tailwindcss";
+/* @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap'); */
 
 /* ========================================
    MANOKAAYA DESIGN SYSTEM
@@ -47,7 +48,9 @@
   --color-border-dark: #A8B9A5;
 
   /* TYPOGRAPHY */
-  --font-sans: "DM Sans", sans-serif;
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-serif: var(--font-manrope), sans-serif;
+  --font-mono: var(--font-manrope), sans-serif;
 
   /* Label */
   --text-label: 0.75rem;

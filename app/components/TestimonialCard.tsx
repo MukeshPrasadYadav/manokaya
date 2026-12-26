@@ -65,9 +65,7 @@ export function TestimonialCard({
           <p className="truncate text-[13px] font-semibold text-[#2e2a26]">
             {name}
           </p>
-          <p className="mt-0.5 truncate text-[11px] font-medium text-[#e08a49]">
-            {subtitle}
-          </p>
+          
         </div>
       </div>
     </article>

@@ -1,3 +1,4 @@
+// app/components/about_swami_ji/SwamyJourneySection.tsx
 
 // app/components/about_swami_ji/SwamyJourneySection.tsx
 
@@ -81,11 +82,9 @@ export default function SwamyJourneySection() {
               </p>
             </blockquote>
 
-            <div className="mx-auto mt-7 h-px w-16 bg-white/40" />
+            
 
-            <p className="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-white/70">
-              The beginning of an inner journey
-            </p>
+            
           </div>
 
         </div>

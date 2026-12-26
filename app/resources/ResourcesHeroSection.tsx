@@ -1,3 +1,4 @@
+// app/resources/ResourcesHeroSection.tsx
 
 // app/components/resources_page/ResourcesHeroSection.tsx
 
@@ -44,17 +45,12 @@ export default function ResourcesHeroSection() {
 
         {/* Description */}
         <p className="max-w-2xl text-sm leading-8 text-text-secondary sm:text-base sm:leading-9">
-          This resource area brings together Manokaaya&apos;s official
-          channels and a clear route to common questions. Explore
+          Explore
           our content, stay informed, and continue your journey
           towards greater awareness and well-being.
         </p>
 
-        {/* Closing Accent */}
-        <p className="mt-8 font-serif text-lg italic text-primary-dark sm:text-xl">
-          Explore. Learn. Stay connected.
-        </p>
-
+       
       </div>
     </section>
   );
