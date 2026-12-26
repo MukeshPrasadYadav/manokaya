@@ -11,9 +11,8 @@ import User, { Role } from "@/models/User";
 const contactSchema = z.object({
   name: z.string().trim().min(2),
   email: z.string().trim().email().transform((v) => v.toLowerCase()),
-  phone: z.string().trim().regex(/^[6-9]\d{9}$/),
+  phone: z.string().trim(),
   message: z.string().trim(),
-  course: z.string().trim(),
   city: z.string().trim(),
 });
 
@@ -32,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     await connectDB();
 
-    const { name, email, phone, message, course, city } = result.data;
+    const { name, email, phone, message, city } = result.data;
 
     // Find existing user by email or phone
     const [emailUser, numberUser] = await Promise.all([
@@ -59,15 +58,15 @@ export async function POST(request: NextRequest) {
     if (!emailUser && !numberUser) {
       // Initial password = user's phone number
       ;
-      const hashedPassword = await bcrypt.hash(phone,12);
+      
+      const password = email != null ? email : phone;
 
       await User.create({
         name,
         number: phone,
         email,
-        password: hashedPassword,
+        password: password,
         role: Role.USER,
-        courses: course ? [course] : [],
       });
     }
 
@@ -77,7 +76,6 @@ export async function POST(request: NextRequest) {
       email,
       phone,
       message,
-      course,
       city,
     });
 

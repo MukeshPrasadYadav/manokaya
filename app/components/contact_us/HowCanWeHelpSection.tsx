@@ -76,10 +76,8 @@ export default function HowCanWeHelpSection() {
 
           <div className="mb-5 flex items-center justify-center gap-3">
             <span className="h-px w-9 bg-[var(--color-accent)]" />
-            <p className="text-label font-semibold uppercase tracking-[0.24em] text-[var(--color-primary)]">
-              How We Can Support You
-            </p>
-            <span className="h-px w-9 bg-[var(--color-accent)]" />
+            
+            
           </div>
 
           <h2 className="font-serif text-[clamp(2rem,4vw,3.25rem)] font-medium leading-tight tracking-tight text-[var(--color-text)]">
@@ -103,105 +101,9 @@ export default function HowCanWeHelpSection() {
           </div>
         </div>
 
-        {/* Support Cards */}
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
+        
 
-          {supportAreas.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <div
-                key={item.number}
-                className="
-                  group relative flex min-h-[220px] flex-col
-                  overflow-hidden rounded-2xl
-                  border border-[var(--color-border)]
-                  bg-[var(--color-surface)]
-                  p-7
-                  shadow-[var(--shadow-sm)]
-                  transition-all duration-300 ease-out
-                  hover:-translate-y-1
-                  hover:border-[var(--color-primary)]/30
-                  hover:shadow-[var(--shadow-md)]
-                  sm:p-8
-                "
-              >
-                {/* Background Number */}
-                <span
-                  aria-hidden="true"
-                  className="
-                    pointer-events-none absolute -right-2 -top-5
-                    font-serif text-[100px] font-medium leading-none
-                    text-[var(--color-primary)]/[0.045]
-                    transition-colors duration-300
-                    group-hover:text-[var(--color-primary)]/[0.09]
-                  "
-                >
-                  {item.number}
-                </span>
-
-                {/* Icon and Number */}
-                <div className="relative z-10 flex items-center justify-between">
-
-                  <div className="
-                    flex h-12 w-12 items-center justify-center
-                    rounded-xl
-                    bg-[var(--color-background-soft)]
-                    text-[var(--color-primary)]
-                    transition-all duration-300
-                    group-hover:bg-[var(--color-primary)]
-                    group-hover:text-[var(--color-text-inverse)]
-                  ">
-                    <Icon className="h-5 w-5" strokeWidth={1.7} />
-                  </div>
-
-                  <span className="font-serif text-sm tracking-widest text-[var(--color-text-secondary)]/60">
-                    {item.number}
-                  </span>
-                </div>
-
-                {/* Card Content */}
-                <div className="relative z-10 mt-7">
-                  <h3 className="max-w-[280px] font-serif text-xl font-medium leading-snug text-[var(--color-text)]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-[1.8] text-[var(--color-text-secondary)]">
-                    {item.description}
-                  </p>
-                </div>
-
-                {/* Bottom Accent */}
-                <div className="
-                  absolute bottom-0 left-0 h-[3px] w-0
-                  bg-[var(--color-accent)]
-                  transition-all duration-500
-                  group-hover:w-full
-                " />
-              </div>
-            );
-          })}
-
-        </div>
-
-        {/* Bottom Note */}
-        <div className="mt-12 flex flex-col items-center justify-center gap-3 text-center sm:mt-16">
-
-          <div className="flex items-center gap-2 text-[var(--color-primary)]">
-            <Sparkles className="h-4 w-4" strokeWidth={1.5} />
-            <span className="text-xs font-semibold uppercase tracking-[0.2em]">
-              Your Journey Begins With Understanding
-            </span>
-          </div>
-
-          <p className="max-w-xl text-sm leading-relaxed text-[var(--color-text-secondary)]">
-            Have questions about the programme or want to understand
-            whether it is suitable for your needs? We&apos;re here to help.
-          </p>
-
-          
-
-        </div>
+       
 
       </div>
     </section>

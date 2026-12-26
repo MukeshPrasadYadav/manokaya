@@ -31,7 +31,7 @@ const kumbhakFaqs: FaqItem[] = [
     question: "Is Kumbhak safe, or can it cause harm?",
     answer:
       "When practised progressively and within the body's natural threshold, Kumbhak is safe and free of side effects. Harm or discomfort can occur if you force your breath beyond your limits or practise aggressively without guidance.",
-    note: "Children under 16 should not practise Kumbhak. Anyone managing a serious medical condition should consult their physician before starting.",
+    note: "Children under 8 years of age should not practise Kumbhak. ",
   },
   {
     question: "Are there any side effects of Kumbhak Therapy?",
@@ -96,9 +96,7 @@ export default function KumbhakFAQSection() {
         {/* Header */}
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
-            <p className="text-label mb-1.5 font-medium uppercase tracking-[0.25em] text-primary">
-              Common Questions
-            </p>
+            
             <h2 className="font-serif text-xl font-medium tracking-tight text-text md:text-2xl">
               Frequently Asked Questions
             </h2>
@@ -179,13 +177,13 @@ export default function KumbhakFAQSection() {
               Contact Us
             </a>
             <a
-              href="https://wa.me/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-[var(--radius-md)] border border-border bg-surface px-4 py-2 text-xs font-medium text-text transition-colors hover:bg-surface-hover md:text-sm"
-            >
-              Chat with us on WhatsApp
-            </a>
+  href="https://wa.me/919972879127"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-flex items-center justify-center rounded-[var(--radius-md)] border border-border bg-surface px-4 py-2 text-xs font-medium text-text transition-colors hover:bg-surface-hover md:text-sm"
+>
+  Chat with us on WhatsApp
+</a>
           </div>
         </div>
       </div>

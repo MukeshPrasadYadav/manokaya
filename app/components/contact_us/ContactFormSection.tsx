@@ -1,10 +1,11 @@
-// app/components/contact_us/ContactFormSection.tsx
 
 "use client";
 
 import { useState } from "react";
 import { useFormik } from "formik";
 import { z } from "zod";
+import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 const enquirySchema = z.object({
   name: z
@@ -14,25 +15,30 @@ const enquirySchema = z.object({
 
   phone: z
     .string()
-    .trim()
-    .regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"),
+    .min(1, "Contact number is required")
+    .refine(
+      (value) => isValidPhoneNumber(value),
+      "Please enter a valid international phone number"
+    ),
 
   email: z
     .string()
     .trim()
     .email("Please enter a valid email address"),
 
-  city: z.string().trim().optional().or(z.literal("")),
-
-  course: z
+  city: z
     .string()
-    .min(1, "Please select a course")
-    .refine(
-      (value) => ["Others", "kumbhak"].includes(value),
-      "Please select a valid course"
-    ),
+    .trim()
+    .max(120, "City must be 120 characters or fewer")
+    .optional()
+    .or(z.literal("")),
 
-  message: z.string().trim().optional().or(z.literal("")),
+  message: z
+    .string()
+    .trim()
+    .max(2000, "Message must be 2000 characters or fewer")
+    .optional()
+    .or(z.literal("")),
 });
 
 type EnquiryValues = z.infer<typeof enquirySchema>;
@@ -42,7 +48,6 @@ const initialValues: EnquiryValues = {
   phone: "",
   email: "",
   city: "",
-  course: "",
   message: "",
 };
 
@@ -61,7 +66,10 @@ export default function ContactUsForm() {
 
       result.error.issues.forEach((issue) => {
         const field = issue.path[0] as string;
-        errors[field] = issue.message;
+
+        if (!errors[field]) {
+          errors[field] = issue.message;
+        }
       });
 
       return errors;
@@ -69,6 +77,8 @@ export default function ContactUsForm() {
 
     onSubmit: async (values, { resetForm }) => {
       try {
+        setSubmitted(false);
+
         const response = await fetch("/api/contact", {
           method: "POST",
           headers: {
@@ -79,13 +89,16 @@ export default function ContactUsForm() {
 
         if (!response.ok) {
           const data = await response.json().catch(() => null);
-          throw new Error(data?.message || "Failed to submit enquiry");
+          throw new Error(
+            data?.message || "Failed to submit enquiry"
+          );
         }
 
         setSubmitted(true);
         resetForm();
       } catch (error) {
         console.error(error);
+
         alert(
           error instanceof Error
             ? error.message
@@ -95,59 +108,111 @@ export default function ContactUsForm() {
     },
   });
 
-  const inputClass =
-    "w-full rounded-md border border-border bg-surface px-4 py-3 text-text outline-none transition-all placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/10";
+  const inputClass = `
+    w-full rounded-lg
+    border border-border
+    bg-surface
+    px-4 py-3
+    text-sm text-text
+    outline-none
+    transition-all duration-200
+    placeholder:text-text-muted
+    focus:border-primary
+    focus:ring-2 focus:ring-primary/10
+  `;
 
-  const labelClass = "mb-2 block text-sm font-medium text-text";
+  const labelClass =
+    "mb-2 block text-sm font-medium text-text";
+
+  const errorClass =
+    "mt-1.5 text-xs font-medium text-red-600";
 
   return (
     <section
       id="contact-details"
-      className="w-full scroll-mt-24 bg-background px-4 py-16 sm:px-6 md:py-20"
+      className="
+        w-full scroll-mt-24
+        bg-background
+        px-4 py-16
+        sm:px-6 sm:py-20
+      "
     >
-      <div className="mx-auto grid w-full max-w-6xl items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="pt-2 lg:sticky lg:top-28">
-          <span className="text-label font-semibold uppercase tracking-[0.2em] text-primary">
-            Send Us an Enquiry
+      <div className="mx-auto w-full max-w-2xl">
+
+        {/* Form Heading */}
+        <div className="mb-8 text-center">
+          <span className="
+            mb-3 inline-block
+            text-xs font-semibold uppercase
+            tracking-[0.2em] text-primary
+          ">
+            Get in Touch
           </span>
 
-          <h2 className="mt-4 font-serif text-section font-medium tracking-tight text-text">
-            We&apos;re here to listen.
+          <h2 className="
+            font-serif text-3xl font-medium
+            leading-tight text-text
+            sm:text-4xl
+          ">
+            Begin Your Journey
           </h2>
 
-          <p className="mt-5 text-body text-text-secondary">
-            Tell us a little about what you&apos;re looking for. Our team will
-            get in touch to understand your enquiry and answer your initial
-            questions.
+          <p className="
+            mx-auto mt-3 max-w-lg
+            text-sm leading-7
+            text-text-secondary sm:text-base
+          ">
+            Have questions about our programmes or therapies?
+            Share your details and our team will get in touch
+            with you.
           </p>
-
-          <div className="mt-8 rounded-xl border border-border-light bg-background-soft p-5 sm:p-6">
-            <p className="font-serif text-lg italic leading-relaxed text-primary-dark">
-              A thoughtful first step can begin with a simple conversation.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-              Share only what you feel comfortable sharing. Our team will guide
-              you through what comes next.
-            </p>
-          </div>
         </div>
 
-        <div className="rounded-2xl border border-border-light bg-surface p-5 shadow-lg sm:p-8 lg:p-10">
-          <h3 className="mb-6 font-serif text-2xl font-medium text-text">
-            Enquiry Form
-          </h3>
+        {/* Enquiry Form Card */}
+        <div className="
+          rounded-2xl
+          border border-border-light
+          bg-surface
+          p-5
+          shadow-sm
+          sm:p-8
+          md:p-10
+        ">
 
+          <div className="mb-7">
+            <h3 className="
+              font-serif text-2xl font-medium text-text
+            ">
+              Enquiry Form
+            </h3>
+
+            <p className="mt-2 text-sm text-text-secondary">
+              Fields marked with * are required.
+            </p>
+          </div>
+
+          {/* Success Message */}
           {submitted && (
             <div
               role="status"
-              className="mb-6 rounded-lg border border-primary/15 bg-background-soft p-4 text-sm text-primary"
+              className="
+                mb-6 rounded-xl
+                border border-primary/20
+                bg-background-soft
+                p-4 text-sm leading-6 text-primary
+              "
             >
-              Your enquiry has been submitted successfully!
+              Thank you! Your enquiry has been submitted
+              successfully. Our team will contact you soon.
             </div>
           )}
 
-          <form onSubmit={formik.handleSubmit} className="space-y-5">
-            {/* Name */}
+          <form
+            onSubmit={formik.handleSubmit}
+            className="space-y-5"
+          >
+
+            {/* Full Name */}
             <div>
               <label htmlFor="name" className={labelClass}>
                 Full Name <span className="text-accent">*</span>
@@ -157,6 +222,7 @@ export default function ContactUsForm() {
                 id="name"
                 name="name"
                 type="text"
+                autoComplete="name"
                 placeholder="Enter your full name"
                 className={inputClass}
                 value={formik.values.name}
@@ -165,39 +231,45 @@ export default function ContactUsForm() {
               />
 
               {formik.touched.name && formik.errors.name && (
-                <p className="mt-1 text-xs text-red-600">
+                <p className={errorClass}>
                   {formik.errors.name}
                 </p>
               )}
             </div>
 
-            {/* Phone */}
+            {/* International Phone */}
             <div>
               <label htmlFor="phone" className={labelClass}>
                 Contact Number <span className="text-accent">*</span>
               </label>
 
-              <div className="flex">
-                <span className="flex items-center rounded-l-md border border-r-0 border-border bg-background-soft px-3 text-sm text-text-secondary">
-                  +91
-                </span>
-
-                <input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  inputMode="numeric"
-                  maxLength={10}
-                  placeholder="Enter 10-digit number"
-                  className="w-full min-w-0 rounded-r-md border border-border bg-surface px-4 py-3 text-text outline-none transition-all placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
-                  value={formik.values.phone}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-              </div>
+              <PhoneInput
+                international
+                defaultCountry="IN"
+                countryCallingCodeEditable={false}
+                value={formik.values.phone || undefined}
+                onChange={(value) =>
+                  formik.setFieldValue("phone", value || "")
+                }
+                onBlur={() =>
+                  formik.setFieldTouched("phone", true)
+                }
+                placeholder="Enter your phone number"
+                className="
+                  international-phone-input
+                  w-full rounded-lg
+                  border border-border
+                  bg-surface px-4 py-3
+                  text-sm text-text
+                  transition-all duration-200
+                  focus-within:border-primary
+                  focus-within:ring-2
+                  focus-within:ring-primary/10
+                "
+              />
 
               {formik.touched.phone && formik.errors.phone && (
-                <p className="mt-1 text-xs text-red-600">
+                <p className={errorClass}>
                   {formik.errors.phone}
                 </p>
               )}
@@ -213,6 +285,7 @@ export default function ContactUsForm() {
                 id="email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 placeholder="you@example.com"
                 className={inputClass}
                 value={formik.values.email}
@@ -221,22 +294,28 @@ export default function ContactUsForm() {
               />
 
               {formik.touched.email && formik.errors.email && (
-                <p className="mt-1 text-xs text-red-600">
+                <p className={errorClass}>
                   {formik.errors.email}
                 </p>
               )}
             </div>
 
-            {/* City / Location */}
+            {/* City */}
             <div>
               <label htmlFor="city" className={labelClass}>
                 City / Location
+                <span className="
+                  ml-1 text-xs font-normal text-text-muted
+                ">
+                  (Optional)
+                </span>
               </label>
 
               <input
                 id="city"
                 name="city"
                 type="text"
+                autoComplete="address-level2"
                 placeholder="Enter your city or location"
                 className={inputClass}
                 value={formik.values.city}
@@ -245,36 +324,8 @@ export default function ContactUsForm() {
               />
 
               {formik.touched.city && formik.errors.city && (
-                <p className="mt-1 text-xs text-red-600">
+                <p className={errorClass}>
                   {formik.errors.city}
-                </p>
-              )}
-            </div>
-
-            {/* Course */}
-            <div>
-              <label htmlFor="course" className={labelClass}>
-                What would you like to enquire about?{" "}
-                <span className="text-accent">*</span>
-              </label>
-
-              <select
-                id="course"
-                name="course"
-                className={`${inputClass} cursor-pointer`}
-                value={formik.values.course}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              >
-                <option value="">Choose a course </option>
-                <option value="kumbhak">Kumbhak</option>
-                <option value="Others">Other</option>
-                
-              </select>
-
-              {formik.touched.course && formik.errors.course && (
-                <p className="mt-1 text-xs text-red-600">
-                  {formik.errors.course}
                 </p>
               )}
             </div>
@@ -283,21 +334,26 @@ export default function ContactUsForm() {
             <div>
               <label htmlFor="message" className={labelClass}>
                 Your Message
+                <span className="
+                  ml-1 text-xs font-normal text-text-muted
+                ">
+                  (Optional)
+                </span>
               </label>
 
               <textarea
                 id="message"
                 name="message"
                 rows={4}
-                placeholder="Type your message here..."
-                className={inputClass}
+                placeholder="Tell us how we can help you..."
+                className={`${inputClass} resize-y`}
                 value={formik.values.message}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
               />
 
               {formik.touched.message && formik.errors.message && (
-                <p className="mt-1 text-xs text-red-600">
+                <p className={errorClass}>
                   {formik.errors.message}
                 </p>
               )}
@@ -307,26 +363,35 @@ export default function ContactUsForm() {
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="btn-primary w-full cursor-pointer px-6 py-4 text-sm font-semibold uppercase tracking-wider shadow-sm disabled:cursor-not-allowed disabled:opacity-60"
+              className="
+                flex w-full items-center justify-center
+                rounded-lg
+                bg-primary-dark
+                px-6 py-4
+                text-sm font-semibold uppercase
+                tracking-wider text-white
+                shadow-sm
+                transition-all duration-300
+                hover:bg-primary
+                active:scale-[0.99]
+                disabled:cursor-not-allowed
+                disabled:opacity-60
+              "
             >
-              {formik.isSubmitting ? "Submitting..." : "[SUBMIT ENQUIRY]"}
+              {formik.isSubmitting
+                ? "Submitting..."
+                : "Submit Enquiry"}
             </button>
 
-            <p className="text-center text-xs italic text-text-muted">
-              Your contact details will be kept confidential and used to respond
-              to your enquiry.
+            {/* Privacy Note */}
+            <p className="
+              text-center text-xs
+              leading-6 text-text-muted
+            ">
+              Your contact details will be kept confidential
+              and used only to respond to your enquiry.
             </p>
           </form>
-
-          <div className="mt-8 border-t border-border-light pt-6">
-            <h3 className="text-base font-semibold text-text">
-              What Happens Next?
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-              Our team will contact you to understand your enquiry and explain
-              the Kumbhak Therapy approach and programme.
-            </p>
-          </div>
         </div>
       </div>
     </section>

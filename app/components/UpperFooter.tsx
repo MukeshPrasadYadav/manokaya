@@ -23,7 +23,7 @@ export default function UpperFooter() {
                     <div className="shrink-0">
                         <Link href="/" className="flex items-center gap-2">
                             <Image
-                                src="/logo.png"
+                                src="https://res.cloudinary.com/qh1av2xu/image/upload/v1798198513/logo.webp"
                                 alt="Manokaaya Therapies"
                                 width={65}
                                 height={65}
@@ -36,7 +36,7 @@ export default function UpperFooter() {
                                     Manokaaya Therapies
                                 </span>
                                 <span className="text-sm text-center">
-                                    सर्वं बुद्ध निरामयः
+                                    सर्वे सन्तु निरामयाः
                                 </span>
                             </div>
                         </Link>
@@ -91,9 +91,7 @@ export default function UpperFooter() {
 
                         </div>
 
-                        <h2 className="text-[10px] tracking-[1.5px] font-bold whitespace-nowrap">
-                            A CALMER MIND. A BRIGHTER YOU.
-                        </h2>
+                        
 
                     </div>
 

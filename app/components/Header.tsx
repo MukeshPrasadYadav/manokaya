@@ -20,14 +20,14 @@ export default function Header() {
       <nav className="relative z-50 mx-auto flex min-h-[76px] max-w-[1600px] items-center justify-between px-5 md:px-10 lg:px-16">
 
         {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center gap-3">
+  <Link href="/" className="flex shrink-0 items-center">
   <Image
     src="https://res.cloudinary.com/qh1av2xu/image/upload/v1798198513/logo.webp"
     alt="Logo"
-    width={100}
-    height={100}
+    width={150}
+    height={150}
     priority
-    className="h-auto w-[100px] object-contain"
+    className="h-auto w-[100px] sm:w-[115px] lg:w-[130px] object-contain"
   />
 </Link>
 

@@ -25,7 +25,7 @@ const features = [
     icon: UserRound,
     title: "Personalised Practices Based on Pran Shakti Diagnosis",
     description:
-      "Every individual undergoes a unique Pran Shakti diagnosis by Swami Sri Raj Vibhu, who recommends practices tailored to their individual needs.",
+      "Every individual undergoes a unique Pran Shakti diagnosis by Swamy Srii RajVibhu, who recommends practices tailored to their individual needs.",
   },
   {
     number: "03",
@@ -39,7 +39,7 @@ const features = [
     icon: HeartHandshake,
     title: "Direct Guidance from Swamy Srii RajVibhu",
     description:
-      "Learn directly from Swami Ji, with opportunities to ask questions, gain clarity and receive guidance on your practice.",
+      "Learn directly from Swamy ji, with opportunities to ask questions, gain clarity and receive guidance on your practice.",
   },
   {
     number: "05",
@@ -76,12 +76,7 @@ const WhatIsKumbhakTherepy = () => {
             {/* Section Heading */}
             <div className="space-y-5 lg:col-span-5 lg:space-y-6">
 
-              <div className="inline-flex items-center gap-3">
-                <span className="h-px w-9 bg-[var(--color-accent)]" />
-                <span className="text-label font-semibold uppercase tracking-[0.24em] text-[var(--color-primary)]">
-                  The Practice
-                </span>
-              </div>
+              
 
               <h2
                 id="kumbhak-practice-title"
@@ -99,10 +94,7 @@ const WhatIsKumbhakTherepy = () => {
                 <span className="h-px w-10 bg-accent/70" />
               </div>
 
-              <p className="max-w-sm font-serif text-lg italic leading-relaxed text-primary-dark">
-                An ancient approach to breath awareness, brought into a
-                structured practice for contemporary well-being.
-              </p>
+             
             </div>
 
             {/* Introduction Content */}
@@ -114,7 +106,7 @@ const WhatIsKumbhakTherepy = () => {
                 </strong>{" "}
                 is a structured, personalised breathwork approach developed by
                 Swamy Srii RajVibhu. Rooted in an ancient, lesser-known aspect of
-                Ayurveda, this practice is being revived by Swami Ji for
+                Ayurveda, this practice is being revived by Swamy ji for
                 contemporary well-being.
               </p>
 
@@ -127,7 +119,7 @@ const WhatIsKumbhakTherepy = () => {
 
               <p className="text-[15px] leading-[1.85] text-text-secondary sm:text-base sm:leading-[1.9]">
                 Every individual undergoes a unique Pran Shakti diagnosis. Based
-                on this, Swamy Ji recommends customised Kumbhak practices suited
+                on this, Swamy ji recommends customised Kumbhak practices suited
                 to their individual needs.
               </p>
 
@@ -148,25 +140,20 @@ const WhatIsKumbhakTherepy = () => {
             <div className="flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end">
 
               <div className="space-y-4">
-                <span className="text-label font-semibold uppercase tracking-[0.24em] text-accent">
-                  The Kumbhak Approach
-                </span>
+                
 
                 <h3
                   id="kumbhak-approach-title"
                   className="max-w-2xl font-serif text-[clamp(1.875rem,4vw,3rem)] font-medium leading-[1.12] text-text"
                 >
-                  What makes the practice
+                  What makes the Kumbhak Therapy
                   <span className="italic text-primary">
                     {" "}different?
                   </span>
                 </h3>
               </div>
 
-              <p className="max-w-sm text-sm leading-7 text-text-secondary lg:text-right">
-                Discover the key elements that shape the Kumbhak Therapy
-                learning experience.
-              </p>
+             
             </div>
 
             {/* Feature Cards */}
@@ -209,14 +196,7 @@ const WhatIsKumbhakTherepy = () => {
                       </p>
                     </div>
 
-                    {/* Bottom Accent */}
-                    <div className="mt-6 flex items-center gap-3 border-t border-border-light pt-4 sm:mt-7">
-                      <span className="h-px flex-1 bg-border-light" />
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/70">
-                        Kumbhak Therapy
-                      </span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    </div>
+                    
 
                   </article>
                 );

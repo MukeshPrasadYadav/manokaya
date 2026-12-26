@@ -57,8 +57,10 @@ export default function SwamyHeroSection({
           {/* Introduction */}
           <div className="space-y-5 text-[15px] leading-[1.95] text-text-secondary sm:text-base">
             <p>
-              Swami Sri Raj Vibhu is a yogi blessed by the grace of Mahadev,
-              reviving the ancient yogic science of Kumbhak (breath retention),
+              Swamy Srii RajVibhu is a yogi blessed by the grace of Mahadev,
+              reviving the ancient yogic science of Kumbhak (
+              <span className="font-semibold text-primary-dark">
+              breath retention</span>),
               which he calls the{" "}
               <span className="font-semibold text-primary-dark">
                 "King of Ayurveda."
@@ -68,32 +70,13 @@ export default function SwamyHeroSection({
             <p>
               Through this practice, he aims to help people build inner
               resilience, balance their life force (Prana Shakti), and
-              explore ways to support their wellbeing through the wisdom
-              of ancient yogic practices.
+              explore ways to support their wellbeing.
             </p>
           </div>
 
-          {/* Philosophy Highlight */}
-          <div className="relative my-8 overflow-hidden rounded-2xl border border-primary/10 bg-surface/80 px-6 py-6 sm:px-7">
-            <span className="absolute left-0 top-0 h-full w-1 bg-accent" />
+         
 
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-              A Thought to Explore
-            </p>
-
-            <p className="font-serif text-lg leading-relaxed text-primary-dark sm:text-xl">
-              Can we understand the human system more deeply and explore
-              ways to strengthen it from within?
-            </p>
-          </div>
-
-          {/* Closing Quote */}
-          <div className="flex items-center gap-4">
-            <span className="h-px w-10 shrink-0 bg-primary" />
-            <p className="font-serif text-[17px] italic text-primary-dark md:text-xl">
-              "Breath, awareness, and steady inner balance."
-            </p>
-          </div>
+          
         </div>
 
         {/* Image */}

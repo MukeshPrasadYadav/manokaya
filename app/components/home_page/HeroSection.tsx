@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#fdf8e7]">
+    <section className="relative isolate overflow-hidden bg-[#fdf8e7] font-family">
       {/* Background decoration */}
       <div
         aria-hidden="true"
@@ -18,13 +18,7 @@ export default function HeroSection() {
         <div className="relative z-10 flex w-full flex-col justify-center px-6 pb-14 pt-8 sm:px-10 sm:pb-16 lg:w-[54%] lg:px-16 lg:py-20">
           <div className="w-full max-w-[630px]">
 
-            {/* Eyebrow */}
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#c98970]" />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#496b5b] sm:text-xs sm:tracking-[0.28em]">
-                Building Internal Strength
-              </p>
-            </div>
+            
 
             {/* Main Heading */}
             <h1 className="font-serif text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.13] tracking-tight text-[#123b32]">
@@ -51,12 +45,12 @@ export default function HeroSection() {
             </div>
 
             {/* Description */}
-            <div className="space-y-5 text-[14px] leading-[1.9] text-[#46534c] sm:text-[15px]">
+            <div className="space-y-5 text-[16px] leading-[1.9] text-[#46534c] sm:text-[15px]">
 
               <p>
-                Anxiety, panic attacks, depression, insomnia, overthinking,
+               <span className="font-semibold text-[#174d40]"> Anxiety, panic attacks, depression, insomnia, overthinking,
                 attention-related difficulties, chronic stress and other
-                mental health challenges can affect the way the mind and body
+                mental health challenges </span> can affect the way the mind and body
                 function. Addressing these challenges requires more than
                 managing their immediate symptoms. It also calls for building
                 the internal strength and capacity to deal with them over time.
@@ -69,7 +63,7 @@ export default function HeroSection() {
                   Kumbhak Therapy
                 </span>
                 {" "}&ndash; a structured, personalised breathwork-based
-                practice developed by Swamy Srii Raj Vibhu.
+                practice developed by Swamy Srii RajVibhu.
               </p>
 
               <p>
@@ -79,20 +73,15 @@ export default function HeroSection() {
               </p>
             </div>
 
-            {/* Highlight statement */}
-            <div className="mt-7 border-l-[3px] border-[#c98970] bg-[#496b5b]/[0.06] px-5 py-4">
-              <p className="font-serif text-base italic leading-relaxed text-[#315a4e] sm:text-lg">
-                Building internal strength. Developing greater self-reliance.
-              </p>
-            </div>
+            
 
             {/* CTA Buttons */}
             <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row sm:gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex items-center justify-center gap-3 rounded-md bg-[#174d40] px-7 py-3.5 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#10382e] hover:shadow-md"
+                className="group inline-flex items-center justify-center gap-3 font-semibold rounded-md bg-[#174d40] px-7 py-3.5 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#10382e] hover:shadow-md"
               >
-                 Book a Session
+                 Enquire more
                 
               </Link>
 
@@ -106,7 +95,7 @@ export default function HeroSection() {
         <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-auto lg:min-h-[680px] lg:w-[46%]">
 
           <Image
-            src="https://res.cloudinary.com/qh1av2xu/image/upload/v1798198489/HomeSwamiPhoto.webp"
+            src="https://res.cloudinary.com/qh1av2xu/image/upload/v1798263647/DSC_0101.jpg"
             alt="Swamy Srii RajVibhu"
             fill
             priority

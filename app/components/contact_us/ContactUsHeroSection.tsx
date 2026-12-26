@@ -1,3 +1,4 @@
+// app/components/contact_us/ContactUsHeroSection.tsx
 
 // app/components/contact_us/ContactUsHeroSection.tsx
 
@@ -58,29 +59,10 @@ export default function ContactHero() {
           Whether you are exploring Kumbhak Therapy for yourself or a loved
           one, or simply wish to understand how the practice works, we are
           here to help. Every individual&apos;s needs are different. Get in
-          touch to learn more about the approach and programme.
+          touch to learn more about the  programme.
         </p>
 
-        {/* CTA */}
-        <Link
-          href="#contact-details"
-          className="btn-primary group mt-9 inline-flex items-center gap-3 rounded-md px-7 py-3.5 text-sm font-semibold shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
-        >
-          Send an enquiry
-          <LuArrowRight
-            aria-hidden="true"
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-          />
-        </Link>
-
-        {/* Closing Quote */}
-        <div className="mt-12 border-t border-primary/10 pt-7">
-          <p className="font-serif text-lg italic leading-relaxed text-primary-dark sm:text-xl">
-            A conversation today,
-            <br />
-            a calmer tomorrow.
-          </p>
-        </div>
+       
 
       </div>
     </section>

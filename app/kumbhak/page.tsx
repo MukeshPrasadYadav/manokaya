@@ -9,7 +9,6 @@ export default function KumbhakPage () {
     
     return (
        <main className="min-h-screen bg-background">
-        <KumbhakHero />
         <WhatIsKumbhakTherepy />
         <KumbhakFAQSection />
        </main>

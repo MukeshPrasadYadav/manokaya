@@ -97,11 +97,6 @@ const MentalWellbeingAndApproach = () => {
               People explore Kumbhak Therapy for support with a range of mental
               and emotional challenges, including:
             </p>
-
-            <p className="max-w-sm border-l-2 border-[var(--color-accent)] pl-5 font-serif text-lg italic leading-relaxed text-[var(--color-primary-dark)]">
-              Every individual's experience is different, and understanding
-              those differences matters.
-            </p>
           </div>
 
           {/* Right Support Cards */}
@@ -133,7 +128,7 @@ const MentalWellbeingAndApproach = () => {
             </div>
 
             {/* Important Assessment Note */}
-            <div className="relative overflow-hidden rounded-2xl border border-[var(--color-accent)]/25 bg-[var(--color-background-muted)]/60 p-6 sm:p-7">
+            <div className={`group flex items-center gap-4 rounded-xl border border-[var(--color-border-light)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-primary)]/30 hover:shadow-[var(--shadow-md)]  }`}>
 
               <div className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)]/10 text-[var(--color-accent)]">
@@ -141,11 +136,9 @@ const MentalWellbeingAndApproach = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-label font-semibold uppercase tracking-[0.18em] text-[var(--color-accent)]">
-                    Individual Assessment Matters
-                  </h3>
+                  
 
-                  <p className="text-sm leading-[1.9] text-[var(--color-text-secondary)]">
+                  <p className= "text-sm font-medium leading-relaxed text-[var(--color-text)] sm:text-[15px]">
                     Individuals living with more complex mental health
                     conditions, including bipolar disorder or schizophrenia,
                     require careful individual assessment, appropriate
@@ -233,12 +226,7 @@ const MentalWellbeingAndApproach = () => {
                   </div>
 
                   {/* Bottom Accent */}
-                  <div className="mt-8 flex items-center gap-3 border-t border-[var(--color-border-light)] pt-5">
-                    <span className="h-px w-8 bg-[var(--color-accent)] transition-all duration-300 group-hover:w-14" />
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]/70">
-                      Kumbhak Therapy
-                    </span>
-                  </div>
+                  
 
                 </article>
               );

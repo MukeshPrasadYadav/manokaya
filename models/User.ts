@@ -29,8 +29,6 @@ const UserSchema = new Schema<IUser>(
     number: {
       type: String,
       required: true,
-      maxLength: 10,
-      minLength: 10,
       unique: true,
       trim: true,
     },
