@@ -67,25 +67,14 @@ export default function SwamyJourneySection() {
                 instability. Thus began his journey — a quest to find meaning,
                 to seek fulfilment, and to ask the profound question:
               </p>
+             <p className="font-serif text-2xl text-center italic leading-relaxed text-primary sm:text-3xl lg:text-4xl">
+  What is life really all about?
+</p>
+
             </div>
           </div>
 
-          {/* Highlighted Quote */}
-          <div className="relative overflow-hidden rounded-[var(--radius-2xl)] bg-primary px-7 py-12 text-center shadow-sm sm:px-12 sm:py-14">
-            <span className="mb-4 block font-serif text-5xl text-white/30">
-              “
-            </span>
-
-            <blockquote>
-              <p className="font-serif text-2xl italic leading-relaxed text-white sm:text-3xl lg:text-4xl">
-                What is life really all about?
-              </p>
-            </blockquote>
-
-            
-
-            
-          </div>
+         
 
         </div>
       </div>
