@@ -366,6 +366,15 @@ export default function ContactUsForm() {
               and used only to respond to your enquiry.
             </p>
           </form>
+          <div className="mt-8 border-t border-border-light pt-6">
+            <h3 className="text-base font-semibold text-text">
+              What Happens Next?
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              Our team will contact you to understand your enquiry and explain
+              the Kumbhak Therapy approach and programme.
+            </p>
+          </div>
         </div>
       </div>
     </section>

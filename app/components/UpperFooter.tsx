@@ -36,7 +36,7 @@ export default function UpperFooter() {
                                     Manokaaya Therapies
                                 </span>
                                 <span className="text-sm text-center">
-                                    सर्वे सन्तु निरामयाः
+                                    सर्वे संतु निरामयाः
                                 </span>
                             </div>
                         </Link>
