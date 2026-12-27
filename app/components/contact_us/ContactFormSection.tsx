@@ -1,3 +1,4 @@
+// app/components/contact_us/ContactFormSection.tsx
 
 "use client";
 
@@ -139,34 +140,7 @@ export default function ContactUsForm() {
     >
       <div className="mx-auto w-full max-w-2xl">
 
-        {/* Form Heading */}
-        <div className="mb-8 text-center">
-          <span className="
-            mb-3 inline-block
-            text-xs font-semibold uppercase
-            tracking-[0.2em] text-primary
-          ">
-            Get in Touch
-          </span>
-
-          <h2 className="
-            font-serif text-3xl font-medium
-            leading-tight text-text
-            sm:text-4xl
-          ">
-            Begin Your Journey
-          </h2>
-
-          <p className="
-            mx-auto mt-3 max-w-lg
-            text-sm leading-7
-            text-text-secondary sm:text-base
-          ">
-            Have questions about our programmes or therapies?
-            Share your details and our team will get in touch
-            with you.
-          </p>
-        </div>
+       
 
         {/* Enquiry Form Card */}
         <div className="

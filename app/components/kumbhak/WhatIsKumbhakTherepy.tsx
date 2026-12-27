@@ -146,7 +146,7 @@ const WhatIsKumbhakTherepy = () => {
                   id="kumbhak-approach-title"
                   className="max-w-2xl font-serif text-[clamp(1.875rem,4vw,3rem)] font-medium leading-[1.12] text-text"
                 >
-                  What makes the Kumbhak Therapy
+                  What makes  Kumbhak Therapy
                   <span className="italic text-primary">
                     {" "}different?
                   </span>

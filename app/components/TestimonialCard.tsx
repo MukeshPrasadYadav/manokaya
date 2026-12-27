@@ -24,25 +24,7 @@ export function TestimonialCard({
       className={`flex w-full max-w-[320px] flex-col rounded-[20px] border border-[#f7e9d7] bg-[#fff8ef] p-6 shadow-[0_10px_26px_rgba(186,134,78,0.08)] ${className}`}
     >
       {/* Rating */}
-      <div className="mb-4 flex items-center gap-2">
-        <div
-          className="flex items-center gap-0.5 text-[13px] text-[#c88a2b]"
-          aria-label={`${rating.toFixed(1)} out of 5 stars`}
-        >
-          {[0, 1, 2, 3, 4].map((star) => (
-            <span
-              key={star}
-              className={star < filledStars ? "text-[#c88a2b]" : "text-[#e5d5be]"}
-            >
-              ★
-            </span>
-          ))}
-        </div>
-        <span className="text-xs font-semibold text-[#d6893e]">
-          {rating.toFixed(1)}
-        </span>
-      </div>
-
+      
       {/* Quote */}
       <div className="flex-1">
         <div
