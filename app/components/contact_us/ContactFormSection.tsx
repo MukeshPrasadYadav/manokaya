@@ -7,6 +7,7 @@ import { useFormik } from "formik";
 import { z } from "zod";
 import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
 import "react-phone-number-input/style.css";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 
 const enquirySchema = z.object({
   name: z
@@ -94,7 +95,13 @@ export default function ContactUsForm() {
             data?.message || "Failed to submit enquiry"
           );
         }
+        if(response.ok){
+          trackMetaEvent("Contact", {
+      content_name: "Contact Form Submission",
+    });
 
+        }
+        
         setSubmitted(true);
         resetForm();
       } catch (error) {
