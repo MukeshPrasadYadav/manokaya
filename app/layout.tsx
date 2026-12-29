@@ -4,6 +4,8 @@ import { Manrope } from "next/font/google";
 import "./globals.css";
 import Footer from "./components/MainFooter";
 import Header from "./components/Header";
+import Script from "next/script";
+import MetaPixel from "./components/MetaPixel";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -22,6 +24,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+       
+        <MetaPixel />
         <Header />
         {children}
         <Footer />
